@@ -1,0 +1,13 @@
+/* External CSS file - styles.css */
+
+body {
+    background-color: lightgreen;
+}
+
+h1 {
+    color: darkblue;
+}
+
+a {
+    color: darkred;
+}

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sign Up - Village mark-Mart</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Internal CSS -->
+  <style>
+    header {
+      background-color: lightblue;
+    }
+    nav ul {
+      background-color: lightgray;
+    }
+    footer {
+      background-color: lightgreen;
+      text-align: left;
+    }
+    /* Error highlight */
+    .error {
+      border: 2px solid red !important;
+    }
+    .error-message {
+      color: red;
+      font-size: 0.9em;
+      margin-top: 5px;
+      display: none; /* hidden by default */
+    }
+  </style>
+
+  <!-- Bootstrap 3.1.1 -->
+  <link rel="stylesheet" href="//netdna.bootstrapcdn.com/bootstrap/3.1.1/css/bootstrap.min.css">
+</head>
+<body>
+<!-- Header -->
+<header>
+  <div class="logo" align="left">
+      <img src="logo.png" alt="Company Logo" width="80">
+  </div>
+  <div class="company-name" align="right">
+      <h1>College-Mart</h1>
+  </div>
+</header>
+
+<!-- Navigation -->
+<nav>
+  <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="cart.html">Shopping Cart</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="login.html">Login</a></li>
+      <li><a href="signup.html" class="active">Sign Up</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+  </ul>
+</nav>
+
+<!-- Main Content -->
+<main class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card p-4 shadow-sm rounded-4">
+        <h2 class="text-center mb-4">Create an Account</h2>
+        <form id="signupForm" novalidate>
+          <!-- Username -->
+          <div class="mb-3">
+            <label for="username" class="form-label">Username</label>
+            <input type="text" id="username" class="form-control" placeholder="Enter username" required onfocusout="validate(this)">
+            <div class="error-message" id="usernameError">Username is required.</div>
+          </div>
+          <!-- Email -->
+          <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" id="email" class="form-control" placeholder="Enter email" required onfocusout="validate(this)">
+            <div class="error-message" id="emailError">Please enter a valid email (e.g. joe@test.com).</div>
+          </div>
+          <!-- Password -->
+          <div class="mb-3">
+            <label for="password" class="form-label">Password</label>
+            <input type="password" id="password" class="form-control" placeholder="Enter password" required onfocusout="validate(this)">
+            <div class="error-message" id="passwordError">Password is required.</div>
+          </div>
+          <!-- Confirm Password -->
+          <div class="mb-3">
+            <label for="confirmPassword" class="form-label">Confirm Password</label>
+            <input type="password" id="confirmPassword" class="form-control" placeholder="Re-enter password" required onfocusout="validate(this)">
+            <div class="error-message" id="confirmPasswordError">Passwords do not match.</div>
+          </div>
+          <!-- Submit -->
+          <button type="submit" class="btn btn-primary w-100">Sign Up</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Footer -->
+<footer>
+  <ul>
+    <li><a href="terms.html">Terms of Use</a></li>
+    <li><a href="cookies.html">Cookie & Privacy Policy</a></li>
+    <li><a href="copyright.html">Copyright &copy; 2025 College-Mart</a></li>
+  </ul>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="//netdna.bootstrapcdn.com/bootstrap/3.1.1/js/bootstrap.min.js"></script>
+
+<!-- Validation Script -->
+<script>
+function validate(input) {
+  let value = input.value.trim();
+  let errorDiv = document.getElementById(input.id + "Error");
+
+  input.classList.remove("error");
+  errorDiv.style.display = "none";
+
+  // Empty check
+  if (value === "") {
+    input.classList.add("error");
+    errorDiv.style.display = "block";
+    return false;
+  }
+
+  // Email validation
+  if (input.id === "email") {
+    let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+    if (!emailPattern.test(value)) {
+      input.classList.add("error");
+      errorDiv.style.display = "block";
+      return false;
+    }
+  }
+
+  // Confirm password validation
+  if (input.id === "confirmPassword") {
+    let password = document.getElementById("password").value;
+    if (value !== password) {
+      input.classList.add("error");
+      errorDiv.style.display = "block";
+      return false;
+    }
+  }
+
+  return true;
+}
+
+// Validate all on form submit
+document.getElementById("signupForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  let valid = true;
+  let inputs = this.querySelectorAll("input");
+  inputs.forEach(function(input) {
+    if (!validate(input)) valid = false;
+  });
+  if (valid) {
+    alert("Form submitted successfully!");
+    this.submit();
+  } else {
+    alert("Please fix errors before submitting.");
+  }
+});
+</script>
+</body>
+</html>
